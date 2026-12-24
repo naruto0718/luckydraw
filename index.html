@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUCKY DRAW Party | 서울양화초 이옥화 선생님 교실 탐방</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Great Vibes, Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --navy-deep: #040914;
+      --navy-mid: #071120;
+      --navy-light: #0e2240;
+      --navy-sheen: #1b3b6a;
+      --crimson-dark: #4f0407;
+      --crimson-mid: #8b0000;
+      --crimson-bright: #b81d24;
+      --gold-light: #f3e5ab;
+      --gold-mid: #d4af37;
+      --gold-dark: #aa820a;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--navy-deep);
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #ffffff;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Royal Navy Velvet Curtain Background */
+    .curtain-stage {
+      position: fixed;
+      inset: 0;
+      background:
+        /* Deep center vignette */
+        radial-gradient(ellipse 68% 60% at 50% 42%, rgba(27, 59, 106, 0.45) 0%, rgba(7, 17, 32, 0.85) 68%, rgba(4, 9, 20, 0.98) 100%),
+        /* Vertical velvet pleat folds */
+        repeating-linear-gradient(
+          90deg,
+          #050b16 0%,
+          #0d203d 2.5%,
+          #183561 4.2%,
+          #0b1b33 6%,
+          #040914 8%
+        );
+      z-index: 0;
+    }
+
+    /* Soft side drapery shadows */
+    .curtain-drape-left,
+    .curtain-drape-right {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 340px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+    }
+    .curtain-drape-left {
+      left: 0;
+      background:
+        repeating-linear-gradient(
+          96deg,
+          rgba(2, 5, 12, 0.95) 0px,
+          rgba(12, 28, 54, 0.75) 28px,
+          rgba(28, 58, 102, 0.45) 48px,
+          rgba(4, 9, 20, 0.92) 72px
+        );
+      mask-image: linear-gradient(to right, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+    }
+    .curtain-drape-right {
+      right: 0;
+      background:
+        repeating-linear-gradient(
+          84deg,
+          rgba(2, 5, 12, 0.95) 0px,
+          rgba(12, 28, 54, 0.75) 28px,
+          rgba(28, 58, 102, 0.45) 48px,
+          rgba(4, 9, 20, 0.92) 72px
+        );
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Overhead White/Silver Spotlight Beam */
+    .spotlight-cone {
+      position: fixed;
+      top: -12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90vw;
+      max-width: 1100px;
+      height: 115vh;
+      pointer-events: none;
+      z-index: 2;
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 148deg,
+        rgba(220, 235, 255, 0.08) 162deg,
+        rgba(255, 255, 255, 0.24) 177deg,
+        rgba(255, 255, 255, 0.32) 180deg,
+        rgba(255, 255, 255, 0.24) 183deg,
+        rgba(220, 235, 255, 0.08) 198deg,
+        transparent 212deg
+      );
+      filter: blur(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .spotlight-cone.intense {
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1.22);
+      filter: blur(12px) brightness(1.45);
+    }
+
+    .spotlight-bulb {
+      position: fixed;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, rgba(230, 240, 255, 0.65) 40%, transparent 72%);
+      filter: blur(6px);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Gold Metallic Text */
+    .gold-gradient-text {
+      background: linear-gradient(180deg, #fff6d1 0%, #f3e5ab 35%, #d4af37 72%, #aa820a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .title-white-glow {
+      color: #ffffff;
+      text-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.75),
+        0 0 36px rgba(212, 175, 55, 0.22);
+    }
+
+    /* Red Carpet Stairs at Bottom */
+    .stage-floor {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 30vh;
+      min-height: 150px;
+      max-height: 270px;
+      pointer-events: none;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      perspective: 600px;
+    }
+
+    .carpet-stairs {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .stair {
+      position: relative;
+      height: 16%;
+      border-top: 2px solid rgba(243, 229, 171, 0.35);
+      box-shadow:
+        inset 0 8px 16px rgba(0, 0, 0, 0.65),
+        0 -2px 10px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #252830 0%, #14171f 55%, #0c0e14 100%);
+    }
+
+    .stair-carpet {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 100%;
+      background: linear-gradient(180deg, #c22128 0%, #9b0f15 48%, #5e0508 100%);
+      border-left: 3px solid var(--gold-mid);
+      border-right: 3px solid var(--gold-mid);
+      box-shadow:
+        inset 0 4px 10px rgba(255, 190, 190, 0.16),
+        inset 0 -6px 12px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(139, 0, 0, 0.45);
+    }
+
+    /* Gold Glass Panel & Buttons */
+    .gold-glass {
+      background: linear-gradient(145deg, rgba(10, 22, 42, 0.88), rgba(5, 12, 24, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow:
+        0 10px 32px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(243, 229, 171, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .btn-draw-primary {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 45%, #aa820a 100%);
+      color: #071120;
+      border: 1px solid #fff4c2;
+      box-shadow:
+        0 8px 28px rgba(212, 175, 55, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-draw-primary:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 12px 36px rgba(212, 175, 55, 0.65),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      filter: brightness(1.06);
+    }
+
+    .btn-draw-primary:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-draw-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    /* Winner Reveal Card Animations */
+    @keyframes revealPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(30px);
+        filter: blur(6px);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(1.06) translateY(-6px);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes pulseGoldBorder {
+      0%, 100% {
+        box-shadow:
+          0 0 36px rgba(212, 175, 55, 0.35),
+          inset 0 0 24px rgba(212, 175, 55, 0.14);
+      }
+      50% {
+        box-shadow:
+          0 0 64px rgba(243, 229, 171, 0.62),
+          inset 0 0 36px rgba(243, 229, 171, 0.26);
+      }
+    }
+
+    .winner-card {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(28, 56, 100, 0.72) 0%, rgba(7, 17, 32, 0.96) 72%);
+      border: 2.5px solid #d4af37;
+      animation: revealPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards, pulseGoldBorder 2.8s ease-in-out infinite 0.65s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .winner-card::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(243, 229, 171, 0.38);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .winner-number-text {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7d6 45%, #d4af37 88%, #b3870e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.85));
+    }
+
+    .rolling-number {
+      color: #ffffff;
+      text-shadow: 0 0 28px rgba(243, 229, 171, 0.8), 0 0 60px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Custom Scrollbar for History */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(7, 17, 32, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.5);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Layered Stage Background -->
+  <div class="curtain-stage" aria-hidden="true"></div>
+  <div class="curtain-drape-left" aria-hidden="true"></div>
+  <div class="curtain-drape-right" aria-hidden="true"></div>
+  <div id="spotlight" class="spotlight-cone" aria-hidden="true"></div>
+  <div class="spotlight-bulb" aria-hidden="true"></div>
+
+  <!-- Red Carpet Stairs & Gold Stanchions -->
+  <div class="stage-floor" aria-hidden="true">
+    <div class="carpet-stairs">
+      <div class="stair w-[62%]"><div class="stair-carpet w-[68%]"></div></div>
+      <div class="stair w-[70%]"><div class="stair-carpet w-[64%]"></div></div>
+      <div class="stair w-[78%]"><div class="stair-carpet w-[60%]"></div></div>
+      <div class="stair w-[86%]"><div class="stair-carpet w-[56%]"></div></div>
+      <div class="stair w-[94%]"><div class="stair-carpet w-[52%]"></div></div>
+      <div class="stair w-full"><div class="stair-carpet w-[48%]"></div></div>
+    </div>
+
+    <!-- Decorative Gold Stanchions & Red Velvet Ropes SVG -->
+    <svg
+      class="absolute bottom-0 left-0 w-full h-full pointer-events-none"
+      viewBox="0 0 1440 280"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id="goldRod" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8c6908" />
+          <stop offset="35%" stop-color="#f3e5ab" />
+          <stop offset="60%" stop-color="#d4af37" />
+          <stop offset="100%" stop-color="#7a5b04" />
+        </linearGradient>
+        <radialGradient id="goldBall" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff9db" />
+          <stop offset="45%" stop-color="#d4af37" />
+          <stop offset="100%" stop-color="#6e5204" />
+        </radialGradient>
+        <linearGradient id="ropeRed" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d6333c" />
+          <stop offset="50%" stop-color="#8b0000" />
+          <stop offset="100%" stop-color="#400000" />
+        </linearGradient>
+      </defs>
+
+      <!-- Left Velvet Ropes -->
+      <path d="M 110 155 Q 200 225 290 135" fill="none" stroke="url(#ropeRed)" stroke-width="11" stroke-linecap="round" />
+      <path d="M 290 135 Q 360 190 430 112" fill="none" stroke="url(#ropeRed)" stroke-width="9" stroke-linecap="round" />
+
+      <!-- Right Velvet Ropes -->
+      <path d="M 1330 155 Q 1240 225 1150 135" fill="none" stroke="url(#ropeRed)" stroke-width="11" stroke-linecap="round" />
+      <path d="M 1150 135 Q 1080 190 1010 112" fill="none" stroke="url(#ropeRed)" stroke-width="9" stroke-linecap="round" />
+
+      <!-- Left Stanchions -->
+      <g>
+        <!-- Post 1 -->
+        <rect x="103" y="140" width="14" height="135" fill="url(#goldRod)" />
+        <ellipse cx="110" cy="274" rx="28" ry="6" fill="url(#goldRod)" />
+        <circle cx="110" cy="136" r="14" fill="url(#goldBall)" />
+        <!-- Post 2 -->
+        <rect x="284" y="122" width="12" height="122" fill="url(#goldRod)" />
+        <ellipse cx="290" cy="243" rx="24" ry="5" fill="url(#goldRod)" />
+        <circle cx="290" cy="118" r="12" fill="url(#goldBall)" />
+        <!-- Post 3 -->
+        <rect x="425" y="100" width="10" height="106" fill="url(#goldRod)" />
+        <ellipse cx="430" cy="205" rx="19" ry="4" fill="url(#goldRod)" />
+        <circle cx="430" cy="96" r="10" fill="url(#goldBall)" />
+      </g>
+
+      <!-- Right Stanchions -->
+      <g>
+        <!-- Post 1 -->
+        <rect x="1323" y="140" width="14" height="135" fill="url(#goldRod)" />
+        <ellipse cx="1330" cy="274" rx="28" ry="6" fill="url(#goldRod)" />
+        <circle cx="1330" cy="136" r="14" fill="url(#goldBall)" />
+        <!-- Post 2 -->
+        <rect x="1144" y="122" width="12" height="122" fill="url(#goldRod)" />
+        <ellipse cx="1150" cy="243" rx="24" ry="5" fill="url(#goldRod)" />
+        <circle cx="1150" cy="118" r="12" fill="url(#goldBall)" />
+        <!-- Post 3 -->
+        <rect x="1005" y="100" width="10" height="106" fill="url(#goldRod)" />
+        <ellipse cx="1010" cy="205" rx="19" ry="4" fill="url(#goldRod)" />
+        <circle cx="1010" cy="96" r="10" fill="url(#goldBall)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Toolbar -->
+  <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 sm:px-6 py-3">
+    <!-- Left Status Badges -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="gold-glass rounded-full px-3.5 py-1.5 flex items-center gap-2 text-xs sm:text-sm">
+        <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#f3e5ab]"></span>
+        <span class="text-amber-100/80">남은 번호</span>
+        <span id="remaining-count" class="font-bold text-amber-300 font-serif-display text-sm sm:text-base">40</span>
+        <span class="text-amber-100/50">/</span>
+        <span id="total-count" class="text-amber-100/75 font-serif-display">40</span>
+      </div>
+      <button
+        id="btn-history"
+        class="gold-glass rounded-full px-3.5 py-1.5 text-xs sm:text-sm text-amber-100 hover:text-amber-300 hover:border-amber-300 transition flex items-center gap-1.5 cursor-pointer"
+        title="당첨 기록 보기"
+      >
+        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+        </svg>
+        <span class="hidden sm:inline">당첨 기록</span>
+        <span id="history-badge" class="bg-amber-400/20 text-amber-200 px-1.5 rounded-full text-[11px] font-bold">0</span>
+      </button>
+    </div>
+
+    <!-- Right Controls: Sound & Settings Toggle -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="gold-glass rounded-full px-2.5 py-1 flex items-center gap-1.5">
+        <button
+          id="btn-sound-toggle"
+          class="p-1 text-amber-200 hover:text-amber-300 transition cursor-pointer"
+          title="효과음 ON/OFF"
+          aria-label="효과음 토글"
+        >
+          <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 hidden text-red-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+        <input
+          id="volume-slider"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.75"
+          class="w-14 sm:w-20 accent-amber-400 cursor-pointer"
+          title="볼륨 조절"
+        />
+      </div>
+
+      <button
+        id="btn-settings-toggle"
+        class="gold-glass rounded-full px-3.5 py-1.5 text-xs sm:text-sm text-amber-100 hover:text-amber-300 hover:border-amber-300 transition flex items-center gap-1.5 cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="hidden sm:inline">추첨 설정</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Collapsible Settings Drawer (Right Side) -->
+  <aside
+    id="settings-panel"
+    class="fixed top-16 right-4 sm:right-6 z-30 w-80 max-w-[calc(100vw-2rem)] gold-glass rounded-2xl p-5 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px]"
+  >
+    <div class="flex items-center justify-between mb-4 border-b border-amber-400/25 pb-2.5">
+      <h2 class="text-sm font-bold text-amber-200 tracking-wide flex items-center gap-2">
+        <span>추첨 환경 설정</span>
+      </h2>
+      <button id="btn-close-settings" class="text-amber-200/70 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+    </div>
+
+    <!-- Ticket Range -->
+    <div class="mb-4">
+      <label class="block text-xs text-amber-100/80 mb-2">번호표 범위 설정</label>
+      <div class="flex items-center gap-2">
+        <input
+          id="input-min"
+          type="number"
+          min="1"
+          max="999"
+          value="1"
+          class="w-full rounded-xl bg-slate-900/90 border border-amber-400/35 px-3 py-2 text-center text-sm text-white focus:outline-none focus:border-amber-300"
+        />
+        <span class="text-amber-300 font-bold">~</span>
+        <input
+          id="input-max"
+          type="number"
+          min="1"
+          max="999"
+          value="40"
+          class="w-full rounded-xl bg-slate-900/90 border border-amber-400/35 px-3 py-2 text-center text-sm text-white focus:outline-none focus:border-amber-300"
+        />
+      </div>
+      <button
+        id="btn-apply-range"
+        class="mt-2 w-full rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs py-1.5 transition cursor-pointer"
+      >
+        범위 적용 (추첨 초기화)
+      </button>
+    </div>
+
+    <!-- Draw Count -->
+    <div class="mb-4">
+      <label class="block text-xs text-amber-100/80 mb-2">한 번에 추첨할 인원</label>
+      <div class="grid grid-cols-4 gap-1.5 mb-2">
+        <button data-count="1" class="quick-count-btn rounded-lg py-1.5 text-xs font-bold border border-amber-400/40 bg-amber-400 text-slate-950 transition cursor-pointer">1명</button>
+        <button data-count="2" class="quick-count-btn rounded-lg py-1.5 text-xs font-bold border border-amber-400/30 bg-slate-900/70 text-amber-100 hover:border-amber-300 transition cursor-pointer">2명</button>
+        <button data-count="3" class="quick-count-btn rounded-lg py-1.5 text-xs font-bold border border-amber-400/30 bg-slate-900/70 text-amber-100 hover:border-amber-300 transition cursor-pointer">3명</button>
+        <button data-count="5" class="quick-count-btn rounded-lg py-1.5 text-xs font-bold border border-amber-400/30 bg-slate-900/70 text-amber-100 hover:border-amber-300 transition cursor-pointer">5명</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-amber-100/70 shrink-0">직접 입력:</span>
+        <input
+          id="input-draw-count"
+          type="number"
+          min="1"
+          max="20"
+          value="1"
+          class="w-full rounded-xl bg-slate-900/90 border border-amber-400/35 px-3 py-1.5 text-center text-sm text-white focus:outline-none focus:border-amber-300"
+        />
+        <span class="text-xs text-amber-100/70 shrink-0">명</span>
+      </div>
+    </div>
+
+    <!-- Exclude Duplicates Toggle -->
+    <div class="flex items-center justify-between py-2.5 px-3 rounded-xl bg-slate-900/60 border border-amber-400/20 mb-4">
+      <div>
+        <div class="text-xs font-medium text-amber-100">중복 당첨 제외</div>
+        <div class="text-[11px] text-amber-100/55">당첨된 번호 자동 제외</div>
+      </div>
+      <label class="relative inline-flex items-center cursor-pointer">
+        <input id="toggle-exclude" type="checkbox" checked class="sr-only peer" />
+        <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:bg-amber-400 transition-colors"></div>
+        <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5 shadow"></div>
+      </label>
+    </div>
+
+    <!-- Reset Button -->
+    <button
+      id="btn-reset-all"
+      class="w-full rounded-xl bg-red-950/75 hover:bg-red-900/85 border border-red-400/40 text-red-100 text-xs font-medium py-2 transition cursor-pointer"
+    >
+      전체 기록 초기화
+    </button>
+  </aside>
+
+  <!-- Main Center Stage Content -->
+  <main class="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pb-24 sm:pb-28">
+    <!-- Idle Stage: Title & Action -->
+    <div id="idle-stage" class="flex flex-col items-center text-center transition-all duration-500">
+      <p class="text-amber-200/80 tracking-[0.26em] text-xs sm:text-sm uppercase mb-2 sm:mb-3 font-medium">
+        Seoul Yanghwa Elementary School
+      </p>
+      <h1 class="font-serif-display title-white-glow font-bold tracking-[0.06em] text-5xl sm:text-7xl md:text-8xl leading-none">
+        LUCKY DRAW
+      </h1>
+      <div class="font-script gold-gradient-text text-6xl sm:text-8xl md:text-9xl -mt-3 sm:-mt-5 leading-none pr-2">
+        Party
+      </div>
+
+      <!-- Compact Inline Quick Draw Count Pills -->
+      <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2">
+        <span class="text-xs text-amber-100/70 mr-1">추첨 인원</span>
+        <button data-count="1" class="stage-count-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 border border-amber-200 shadow-lg cursor-pointer transition">1명</button>
+        <button data-count="2" class="stage-count-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold gold-glass text-amber-100 hover:border-amber-300 cursor-pointer transition">2명</button>
+        <button data-count="3" class="stage-count-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold gold-glass text-amber-100 hover:border-amber-300 cursor-pointer transition">3명</button>
+        <button data-count="5" class="stage-count-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold gold-glass text-amber-100 hover:border-amber-300 cursor-pointer transition">5명</button>
+      </div>
+
+      <!-- Primary DRAW Button -->
+      <div class="mt-6 sm:mt-7">
+        <button
+          id="btn-draw"
+          class="btn-draw-primary rounded-full px-10 sm:px-14 py-3.5 sm:py-4 text-base sm:text-xl font-bold tracking-wider flex items-center gap-3 cursor-pointer"
+        >
+          <span>추첨 시작</span>
+          <span class="font-serif-display text-sm sm:text-base opacity-80">DRAW</span>
+        </button>
+      </div>
+
+      <p class="mt-3 text-[11px] sm:text-xs text-amber-100/50">
+        단축키: <span class="px-1.5 py-0.5 rounded bg-white/10 text-amber-200/80">Space</span> 또는
+        <span class="px-1.5 py-0.5 rounded bg-white/10 text-amber-200/80">Enter</span>
+      </p>
+    </div>
+
+    <!-- Subtle Bottom Event Label -->
+    <div class="fixed bottom-3 sm:bottom-5 left-0 right-0 z-20 text-center pointer-events-none px-4">
+      <p class="text-xs sm:text-sm md:text-base text-white/90 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] font-light">
+        <span class="font-medium text-amber-200">2026. 12. 29.(화)</span>
+        <span class="mx-2 text-amber-400/70">·</span>
+        <span>서울양화초 이옥화 선생님 교실 탐방</span>
+      </p>
+    </div>
+  </main>
+
+  <!-- Dramatic Center Reveal Overlay -->
+  <section
+    id="reveal-overlay"
+    class="fixed inset-0 z-30 flex flex-col items-center justify-center px-4 sm:px-8 opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    <!-- Soft backdrop dimmer to make numbers pop grandly -->
+    <div class="absolute inset-0 bg-[#040914]/65 backdrop-blur-[3px]"></div>
+
+    <div class="relative z-10 w-full max-w-6xl flex flex-col items-center justify-center">
+      <!-- Status Heading -->
+      <div id="reveal-subtitle" class="text-amber-200 tracking-[0.28em] text-xs sm:text-sm uppercase font-medium mb-4 sm:mb-6">
+        CONGRATULATIONS
+      </div>
+
+      <!-- Rolling Single Number View -->
+      <div
+        id="rolling-box"
+        class="hidden flex-col items-center justify-center w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full border-4 border-amber-400/80 bg-gradient-to-b from-[#0e2240]/95 to-[#050b16]/95 shadow-[0_0_80px_rgba(212,175,55,0.45)]"
+      >
+        <span class="text-amber-300/80 text-xs sm:text-sm tracking-[0.22em] mb-1">DRAWING</span>
+        <span id="rolling-value" class="font-serif-display rolling-number text-7xl sm:text-8xl md:text-[9rem] font-extrabold leading-none">
+          00
+        </span>
+      </div>
+
+      <!-- Revealed Winners Grid -->
+      <div id="winners-container" class="w-full flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8"></div>
+
+      <!-- Reveal Action Buttons -->
+      <div id="reveal-actions" class="mt-8 sm:mt-12 flex items-center gap-3 sm:gap-4 opacity-0 transition-opacity duration-500">
+        <button
+          id="btn-back-stage"
+          class="gold-glass rounded-full px-6 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-amber-100 hover:border-amber-300 hover:text-white transition cursor-pointer"
+        >
+          무대 복귀 (ESC)
+        </button>
+        <button
+          id="btn-draw-again"
+          class="btn-draw-primary rounded-full px-7 sm:px-9 py-2.5 sm:py-3 text-xs sm:text-sm font-bold tracking-wide cursor-pointer"
+        >
+          다음 추첨하기
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- History Modal -->
+  <div
+    id="history-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center px-4 opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    <div id="history-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg gold-glass rounded-3xl p-6 max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-amber-400/25 pb-3 mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-amber-200">당첨 번호 기록</h3>
+          <p class="text-xs text-amber-100/60 mt-0.5">현재까지 추첨된 번호 목록입니다.</p>
+        </div>
+        <button id="btn-close-history" class="text-amber-200/70 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="history-list" class="overflow-y-auto space-y-3 pr-1 flex-1 min-h-[120px]">
+        <p class="text-sm text-amber-100/50 text-center py-8">아직 당첨 기록이 없습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm / Toast Message Modal (No native alert/confirm) -->
+  <div
+    id="dialog-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center px-4 opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-sm gold-glass rounded-2xl p-6 text-center">
+      <h3 id="dialog-title" class="text-base font-bold text-amber-200 mb-2">알림</h3>
+      <p id="dialog-message" class="text-sm text-amber-100/85 mb-5"></p>
+      <div id="dialog-buttons" class="flex items-center justify-center gap-3">
+        <button id="dialog-cancel" class="gold-glass rounded-full px-5 py-2 text-xs text-amber-100 hover:border-amber-300 cursor-pointer">취소</button>
+        <button id="dialog-confirm" class="btn-draw-primary rounded-full px-6 py-2 text-xs font-bold cursor-pointer">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. State Management
+    // =========================================================================
+    const state = {
+      min: 1,
+      max: 40,
+      drawCount: 1,
+      excludeDuplicates: true,
+      drawnNumbers: [],
+      rounds: [], // [{ round, numbers, time }]
+      isDrawing: false,
+      inReveal: false,
+      soundEnabled: true,
+      volume: 0.75
+    };
+
+    // DOM References
+    const elRemaining = document.getElementById('remaining-count');
+    const elTotal = document.getElementById('total-count');
+    const elHistoryBadge = document.getElementById('history-badge');
+    const elSpotlight = document.getElementById('spotlight');
+    const elIdleStage = document.getElementById('idle-stage');
+    const elRevealOverlay = document.getElementById('reveal-overlay');
+    const elRevealSubtitle = document.getElementById('reveal-subtitle');
+    const elRollingBox = document.getElementById('rolling-box');
+    const elRollingValue = document.getElementById('rolling-value');
+    const elWinnersContainer = document.getElementById('winners-container');
+    const elRevealActions = document.getElementById('reveal-actions');
+    const elSettingsPanel = document.getElementById('settings-panel');
+    const elHistoryModal = document.getElementById('history-modal');
+    const elHistoryList = document.getElementById('history-list');
+    const elDialogModal = document.getElementById('dialog-modal');
+
+    const inputMin = document.getElementById('input-min');
+    const inputMax = document.getElementById('input-max');
+    const inputDrawCount = document.getElementById('input-draw-count');
+    const toggleExclude = document.getElementById('toggle-exclude');
+    const btnDraw = document.getElementById('btn-draw');
+    const btnDrawAgain = document.getElementById('btn-draw-again');
+
+    // =========================================================================
+    // 2. Web Audio API Synthesizer (100% Offline, Award-Show Quality Audio)
+    // =========================================================================
+    class AwardSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = state.soundEnabled ? state.volume : 0;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      setVolume(vol) {
+        state.volume = vol;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(state.soundEnabled ? vol : 0, this.ctx.currentTime, 0.03);
+        }
+      }
+
+      setEnabled(enabled) {
+        state.soundEnabled = enabled;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(enabled ? state.volume : 0, this.ctx.currentTime, 0.03);
+        }
+      }
+
+      // Soft crystal bell click
+      playClick() {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.06);
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      // Snare drumroll / crisp tick during shuffling
+      playTick(intensity = 0.5) {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        // Drum body
+        const osc = this.ctx.createOscillator();
+        const oscGain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(180 + intensity * 140, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.065);
+        oscGain.gain.setValueAtTime(0.16 + intensity * 0.12, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(oscGain);
+        oscGain.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.08);
+
+        // Snare brush noise burst
+        const bufferSize = this.ctx.sampleRate * 0.045;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 2600 + intensity * 1200;
+        filter.Q.value = 1.6;
+
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.12 + intensity * 0.1, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.masterGain);
+        noise.start(now);
+      }
+
+      // Shimmering ascending chime for sequential card reveal
+      playCardChime(index = 0) {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const scale = [523.25, 659.25, 783.99, 987.77, 1046.5, 1174.66, 1318.51];
+        const freq = scale[index % scale.length];
+
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+
+        osc.connect(gain);
+        overtone.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 0.95);
+        overtone.stop(now + 0.95);
+      }
+
+      // Grand Award-Show Brass Fanfare + Sparkling Arpeggio + Applause Wash
+      playFanfare() {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        // 1. Brass / Synth Chord (C Major 9th)
+        const chord = [261.63, 329.63, 392.0, 493.88, 523.25, 587.33];
+        chord.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + i * 0.025);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(600, now + i * 0.025);
+          filter.frequency.exponentialRampToValueAtTime(3200, now + 0.25);
+          filter.frequency.exponentialRampToValueAtTime(950, now + 2.2);
+
+          gain.gain.setValueAtTime(0.001, now + i * 0.025);
+          gain.gain.linearRampToValueAtTime(0.09, now + i * 0.025 + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(now + i * 0.025);
+          osc.stop(now + 2.5);
+        });
+
+        // 2. Deep timpani boom
+        const boom = this.ctx.createOscillator();
+        const boomGain = this.ctx.createGain();
+        boom.type = 'sine';
+        boom.frequency.setValueAtTime(130, now);
+        boom.frequency.exponentialRampToValueAtTime(42, now + 0.45);
+        boomGain.gain.setValueAtTime(0.45, now);
+        boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        boom.connect(boomGain);
+        boomGain.connect(this.masterGain);
+        boom.start(now);
+        boom.stop(now + 0.7);
+
+        // 3. Sparkling harp arpeggio
+        const sparkleNotes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093.0];
+        sparkleNotes.forEach((freq, idx) => {
+          const t = now + 0.08 + idx * 0.065;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(t);
+          osc.stop(t + 1.15);
+        });
+
+        // 4. Filtered noise applause / cheer wash
+        const appLen = this.ctx.sampleRate * 2.2;
+        const appBuffer = this.ctx.createBuffer(1, appLen, this.ctx.sampleRate);
+        const appData = appBuffer.getChannelData(0);
+        for (let i = 0; i < appLen; i++) {
+          const env = Math.sin((i / appLen) * Math.PI);
+          appData[i] = (Math.random() * 2 - 1) * env * 0.5;
+        }
+        const appNoise = this.ctx.createBufferSource();
+        appNoise.buffer = appBuffer;
+        const appFilter = this.ctx.createBiquadFilter();
+        appFilter.type = 'bandpass';
+        appFilter.frequency.value = 1400;
+        appFilter.Q.value = 0.7;
+        const appGain = this.ctx.createGain();
+        appGain.gain.setValueAtTime(0.001, now);
+        appGain.gain.linearRampToValueAtTime(0.18, now + 0.15);
+        appGain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+
+        appNoise.connect(appFilter);
+        appFilter.connect(appGain);
+        appGain.connect(this.masterGain);
+        appNoise.start(now);
+      }
+    }
+
+    const sound = new AwardSoundEngine();
+
+    // =========================================================================
+    // 3. Confetti Particle Engine (Responsive Canvas)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function launchConfetti(count = 160) {
+      const colors = ['#f3e5ab', '#d4af37', '#ffffff', '#e6c565', '#c0c8d8', '#b81d24'];
+      const w = confettiCanvas.width;
+      const h = confettiCanvas.height;
+
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: w * 0.5 + (Math.random() - 0.5) * w * 0.5,
+          y: h * 0.38 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          tilt: Math.random() * 10,
+          gravity: 0.22 + Math.random() * 0.14,
+          alpha: 1,
+          decay: 0.003 + Math.random() * 0.004
+        });
+      }
+
+      if (!confettiRaf) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles.forEach((p) => {
+        p.vy += p.gravity;
+        p.vx *= 0.992;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotSpeed;
+        p.alpha -= p.decay;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(
+        (p) => p.alpha > 0 && p.y < confettiCanvas.height + 40
+      );
+
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRaf = null;
+      }
+    }
+
+    // =========================================================================
+    // 4. Custom Dialog Helper (Replaces alert / confirm)
+    // =========================================================================
+    function showDialog({ title, message, showCancel = false, onConfirm = null }) {
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = message;
+      const btnCancel = document.getElementById('dialog-cancel');
+      const btnConfirm = document.getElementById('dialog-confirm');
+
+      btnCancel.style.display = showCancel ? 'inline-block' : 'none';
+      elDialogModal.classList.remove('opacity-0', 'pointer-events-none');
+
+      const cleanup = () => {
+        elDialogModal.classList.add('opacity-0', 'pointer-events-none');
+        btnConfirm.onclick = null;
+        btnCancel.onclick = null;
+      };
+
+      btnCancel.onclick = () => {
+        sound.playClick();
+        cleanup();
+      };
+      btnConfirm.onclick = () => {
+        sound.playClick();
+        cleanup();
+        if (onConfirm) onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // 5. Pool & UI Helpers
+    // =========================================================================
+    function getAvailablePool() {
+      const pool = [];
+      for (let i = state.min; i <= state.max; i++) {
+        if (!state.excludeDuplicates || !state.drawnNumbers.includes(i)) {
+          pool.push(i);
+        }
+      }
+      return pool;
+    }
+
+    function updateStatusUI() {
+      const total = state.max - state.min + 1;
+      const remaining = getAvailablePool().length;
+      elTotal.textContent = total;
+      elRemaining.textContent = remaining;
+      elHistoryBadge.textContent = state.drawnNumbers.length;
+
+      // Update active button styles for count
+      document.querySelectorAll('.quick-count-btn').forEach((btn) => {
+        const val = Number(btn.dataset.count);
+        if (val === state.drawCount) {
+          btn.className = 'quick-count-btn rounded-lg py-1.5 text-xs font-bold border border-amber-300 bg-amber-400 text-slate-950 transition cursor-pointer';
+        } else {
+          btn.className = 'quick-count-btn rounded-lg py-1.5 text-xs font-bold border border-amber-400/30 bg-slate-900/70 text-amber-100 hover:border-amber-300 transition cursor-pointer';
+        }
+      });
+
+      document.querySelectorAll('.stage-count-btn').forEach((btn) => {
+        const val = Number(btn.dataset.count);
+        if (val === state.drawCount) {
+          btn.className = 'stage-count-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 border border-amber-200 shadow-lg cursor-pointer transition';
+        } else {
+          btn.className = 'stage-count-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold gold-glass text-amber-100 hover:border-amber-300 cursor-pointer transition';
+        }
+      });
+
+      btnDraw.disabled = remaining === 0;
+      btnDrawAgain.disabled = remaining === 0;
+    }
+
+    function renderHistory() {
+      if (state.rounds.length === 0) {
+        elHistoryList.innerHTML = '<p class="text-sm text-amber-100/50 text-center py-8">아직 당첨 기록이 없습니다.</p>';
+        return;
+      }
+
+      elHistoryList.innerHTML = state.rounds
+        .slice()
+        .reverse()
+        .map(
+          (r) => `
+          <div class="rounded-2xl bg-slate-900/70 border border-amber-400/25 p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between text-xs text-amber-200/80">
+              <span class="font-bold">${r.round}회차 추첨</span>
+              <span class="opacity-65">${r.time}</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${r.numbers
+                .map(
+                  (num) =>
+                    `<span class="font-serif-display font-bold text-base px-3 py-1 rounded-xl bg-amber-400/15 border border-amber-300/45 text-amber-200">${num}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 6. Dramatic Draw Sequence
+    // =========================================================================
+    function pickWinners(pool, count) {
+      const copy = pool.slice();
+      // Fisher-Yates shuffle
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    function startDraw() {
+      if (state.isDrawing) return;
+
+      const pool = getAvailablePool();
+      if (pool.length === 0) {
+        showDialog({
+          title: '추첨 완료',
+          message: '남은 번호가 없습니다. 설정에서 기록을 초기화하거나 범위를 변경해 주세요.'
+        });
+        return;
+      }
+
+      const actualCount = Math.min(state.drawCount, pool.length);
+      const winners = pickWinners(pool, actualCount);
+
+      // Hide settings panel during draw
+      elSettingsPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+
+      state.isDrawing = true;
+      state.inReveal = true;
+
+      // Spotlight flare
+      elSpotlight.classList.add('intense');
+      elIdleStage.classList.add('opacity-0', 'scale-95');
+
+      // Show reveal overlay
+      elRevealOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      elWinnersContainer.innerHTML = '';
+      elRevealActions.classList.add('opacity-0');
+      elRevealSubtitle.textContent = 'DRAWING TICKET...';
+
+      // Show rolling number circle
+      elRollingBox.classList.remove('hidden');
+      elRollingBox.classList.add('flex');
+
+      // Dramatic escalating roll animation (~2.2s)
+      const totalDuration = 2200;
+      const startTime = performance.now();
+      let lastTickTime = 0;
+
+      function rollStep(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / totalDuration, 1);
+
+        // Interval slows down dramatically near the end for suspense
+        const tickInterval = 45 + Math.pow(progress, 2.8) * 190;
+
+        if (now - lastTickTime >= tickInterval) {
+          const fakeNum = pool[Math.floor(Math.random() * pool.length)];
+          elRollingValue.textContent = fakeNum;
+          sound.playTick(progress);
+          lastTickTime = now;
+        }
+
+        if (elapsed < totalDuration) {
+          requestAnimationFrame(rollStep);
+        } else {
+          revealWinners(winners);
+        }
+      }
+
+      requestAnimationFrame(rollStep);
+    }
+
+    function revealWinners(winners) {
+      // Save to state
+      if (state.excludeDuplicates) {
+        state.drawnNumbers.push(...winners);
+      } else {
+        state.drawnNumbers.push(...winners);
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      state.rounds.push({
+        round: state.rounds.length + 1,
+        numbers: winners,
+        time: timeStr
+      });
+
+      updateStatusUI();
+      renderHistory();
+
+      // Switch from rolling to winner cards
+      elRollingBox.classList.add('hidden');
+      elRollingBox.classList.remove('flex');
+      elRevealSubtitle.textContent = winners.length === 1 ? 'CONGRATULATIONS!' : `CONGRATULATIONS · ${winners.length} WINNERS`;
+
+      // Grand Fanfare + Confetti
+      sound.playFanfare();
+      launchConfetti(winners.length === 1 ? 180 : 220);
+
+      // Sizing classes based on winner count
+      const count = winners.length;
+      let cardClasses = '';
+      let numClasses = '';
+
+      if (count === 1) {
+        cardClasses = 'w-64 h-64 sm:w-80 sm:h-80 md:w-[24rem] md:h-[24rem] rounded-[2.5rem]';
+        numClasses = 'text-8xl sm:text-[9rem] md:text-[11.5rem]';
+      } else if (count === 2) {
+        cardClasses = 'w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[2rem]';
+        numClasses = 'text-7xl sm:text-8xl md:text-9xl';
+      } else if (count === 3) {
+        cardClasses = 'w-36 h-36 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-[1.8rem]';
+        numClasses = 'text-6xl sm:text-7xl md:text-8xl';
+      } else if (count <= 5) {
+        cardClasses = 'w-28 h-28 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-3xl';
+        numClasses = 'text-5xl sm:text-6xl md:text-7xl';
+      } else {
+        cardClasses = 'w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-2xl';
+        numClasses = 'text-4xl sm:text-5xl md:text-6xl';
+      }
+
+      // Sequential card appearance
+      winners.forEach((num, idx) => {
+        setTimeout(() => {
+          const card = document.createElement('div');
+          card.className = `winner-card flex flex-col items-center justify-center ${cardClasses}`;
+          card.innerHTML = `
+            <span class="text-amber-300/80 text-[10px] sm:text-xs tracking-[0.22em] uppercase mb-1 font-medium">NO.</span>
+            <span class="font-serif-display winner-number-text font-extrabold leading-none ${numClasses}">${num}</span>
+          `;
+          elWinnersContainer.appendChild(card);
+
+          if (count > 1) {
+            sound.playCardChime(idx);
+          }
+          if (idx === winners.length - 1) {
+            setTimeout(() => {
+              state.isDrawing = false;
+              elRevealActions.classList.remove('opacity-0');
+            }, 350);
+          }
+        }, idx * (count === 1 ? 0 : 280));
+      });
+    }
+
+    function returnToStage() {
+      if (state.isDrawing) return;
+      sound.playClick();
+      state.inReveal = false;
+      elSpotlight.classList.remove('intense');
+      elRevealOverlay.classList.add('opacity-0', 'pointer-events-none');
+      elIdleStage.classList.remove('opacity-0', 'scale-95');
+    }
+
+    // =========================================================================
+    // 7. Event Listeners
+    // =========================================================================
+    btnDraw.addEventListener('click', () => {
+      sound.init();
+      sound.playClick();
+      startDraw();
+    });
+
+    btnDrawAgain.addEventListener('click', () => {
+      sound.init();
+      sound.playClick();
+      startDraw();
+    });
+
+    document.getElementById('btn-back-stage').addEventListener('click', returnToStage);
+
+    // Quick count buttons (both panel and main stage)
+    document.querySelectorAll('.quick-count-btn, .stage-count-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        const val = Number(btn.dataset.count);
+        state.drawCount = val;
+        inputDrawCount.value = val;
+        updateStatusUI();
+      });
+    });
+
+    inputDrawCount.addEventListener('change', () => {
+      let val = parseInt(inputDrawCount.value, 10);
+      if (isNaN(val) || val < 1) val = 1;
+      if (val > 20) val = 20;
+      state.drawCount = val;
+      inputDrawCount.value = val;
+      updateStatusUI();
+    });
+
+    toggleExclude.addEventListener('change', () => {
+      sound.playClick();
+      state.excludeDuplicates = toggleExclude.checked;
+      updateStatusUI();
+    });
+
+    document.getElementById('btn-apply-range').addEventListener('click', () => {
+      sound.playClick();
+      let minVal = parseInt(inputMin.value, 10);
+      let maxVal = parseInt(inputMax.value, 10);
+
+      if (isNaN(minVal) || isNaN(maxVal) || minVal < 1 || maxVal < minVal) {
+        showDialog({
+          title: '범위 확인',
+          message: '시작 번호는 1 이상이어야 하며, 끝 번호는 시작 번호보다 크거나 같아야 합니다.'
+        });
+        return;
+      }
+      if (maxVal - minVal > 999) {
+        showDialog({
+          title: '범위 제한',
+          message: '원활한 추첨을 위해 최대 1,000개 이내의 범위로 설정해 주세요.'
+        });
+        return;
+      }
+
+      state.min = minVal;
+      state.max = maxVal;
+      state.drawnNumbers = [];
+      state.rounds = [];
+      updateStatusUI();
+      renderHistory();
+      elSettingsPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+      showDialog({
+        title: '범위 적용 완료',
+        message: `번호표 범위가 ${minVal}번 ~ ${maxVal}번으로 설정되었습니다.`
+      });
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      sound.playClick();
+      showDialog({
+        title: '전체 기록 초기화',
+        message: '현재까지 추첨된 모든 당첨 번호 기록을 초기화할까요?',
+        showCancel: true,
+        onConfirm: () => {
+          state.drawnNumbers = [];
+          state.rounds = [];
+          updateStatusUI();
+          renderHistory();
+          if (state.inReveal) returnToStage();
+        }
+      });
+    });
+
+    // Settings Drawer Toggle
+    document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+      sound.playClick();
+      const isHidden = elSettingsPanel.classList.contains('opacity-0');
+      if (isHidden) {
+        elSettingsPanel.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+      } else {
+        elSettingsPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+      }
+    });
+
+    document.getElementById('btn-close-settings').addEventListener('click', () => {
+      sound.playClick();
+      elSettingsPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+    });
+
+    // History Modal
+    document.getElementById('btn-history').addEventListener('click', () => {
+      sound.playClick();
+      renderHistory();
+      elHistoryModal.classList.remove('opacity-0', 'pointer-events-none');
+    });
+
+    document.getElementById('btn-close-history').addEventListener('click', () => {
+      sound.playClick();
+      elHistoryModal.classList.add('opacity-0', 'pointer-events-none');
+    });
+
+    document.getElementById('history-backdrop').addEventListener('click', () => {
+      elHistoryModal.classList.add('opacity-0', 'pointer-events-none');
+    });
+
+    // Sound Controls
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      const next = !state.soundEnabled;
+      sound.setEnabled(next);
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !next);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', next);
+      if (next) sound.playClick();
+    });
+
+    document.getElementById('volume-slider').addEventListener('input', (e) => {
+      sound.setVolume(parseFloat(e.target.value));
+    });
+
+    // Keyboard Shortcuts: Space / Enter to draw, ESC to close / return
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        if (!elDialogModal.classList.contains('opacity-0')) return;
+        if (!elHistoryModal.classList.contains('opacity-0')) return;
+        if (!state.isDrawing) {
+          sound.init();
+          startDraw();
+        }
+      } else if (e.code === 'Escape') {
+        if (!elHistoryModal.classList.contains('opacity-0')) {
+          elHistoryModal.classList.add('opacity-0', 'pointer-events-none');
+        } else if (!elSettingsPanel.classList.contains('opacity-0')) {
+          elSettingsPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+        } else if (state.inReveal && !state.isDrawing) {
+          returnToStage();
+        }
+      }
+    });
+
+    // Initialize on load
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      updateStatusUI();
+    });
+  </script>
+</body>
+</html>
