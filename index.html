@@ -548,6 +548,43 @@
       </button>
     </div>
 
+    <!-- Event Text Settings (Top / Bottom Date & Event Name) -->
+    <div class="mb-4 pt-3 border-t border-amber-400/20">
+      <label class="block text-xs text-amber-100/80 mb-2">행사 문구 설정</label>
+      <div class="space-y-2">
+        <div>
+          <span class="block text-[11px] text-amber-100/60 mb-1">상단 문구 (영문/소제목)</span>
+          <input
+            id="input-top-subtitle"
+            type="text"
+            value="Seoul Yanghwa Elementary School"
+            placeholder="예: Seoul Yanghwa Elementary School"
+            class="w-full rounded-xl bg-slate-900/90 border border-amber-400/35 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-300"
+          />
+        </div>
+        <div>
+          <span class="block text-[11px] text-amber-100/60 mb-1">하단 날짜</span>
+          <input
+            id="input-event-date"
+            type="text"
+            value="2026. 12. 29.(화)"
+            placeholder="예: 2026. 12. 29.(화)"
+            class="w-full rounded-xl bg-slate-900/90 border border-amber-400/35 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-300"
+          />
+        </div>
+        <div>
+          <span class="block text-[11px] text-amber-100/60 mb-1">하단 모임 이름</span>
+          <input
+            id="input-event-name"
+            type="text"
+            value="서울양화초 이옥화 선생님 교실 탐방"
+            placeholder="예: 서울양화초 이옥화 선생님 교실 탐방"
+            class="w-full rounded-xl bg-slate-900/90 border border-amber-400/35 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-300"
+          />
+        </div>
+      </div>
+    </div>
+
     <!-- Draw Count -->
     <div class="mb-4">
       <label class="block text-xs text-amber-100/80 mb-2">한 번에 추첨할 인원</label>
@@ -597,7 +634,7 @@
   <main class="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 pb-24 sm:pb-28">
     <!-- Idle Stage: Title & Action -->
     <div id="idle-stage" class="flex flex-col items-center text-center transition-all duration-500">
-      <p class="text-amber-200/80 tracking-[0.26em] text-xs sm:text-sm uppercase mb-2 sm:mb-3 font-medium">
+      <p id="display-top-subtitle" class="text-amber-200/80 tracking-[0.26em] text-xs sm:text-sm uppercase mb-2 sm:mb-3 font-medium">
         Seoul Yanghwa Elementary School
       </p>
       <h1 class="font-serif-display title-white-glow font-bold tracking-[0.06em] text-5xl sm:text-7xl md:text-8xl leading-none">
@@ -636,9 +673,9 @@
     <!-- Subtle Bottom Event Label -->
     <div class="fixed bottom-3 sm:bottom-5 left-0 right-0 z-20 text-center pointer-events-none px-4">
       <p class="text-xs sm:text-sm md:text-base text-white/90 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] font-light">
-        <span class="font-medium text-amber-200">2026. 12. 29.(화)</span>
-        <span class="mx-2 text-amber-400/70">·</span>
-        <span>서울양화초 이옥화 선생님 교실 탐방</span>
+        <span id="display-event-date" class="font-medium text-amber-200">2026. 12. 29.(화)</span>
+        <span id="display-event-separator" class="mx-2 text-amber-400/70">·</span>
+        <span id="display-event-name">서울양화초 이옥화 선생님 교실 탐방</span>
       </p>
     </div>
   </main>
@@ -739,8 +776,13 @@
       isDrawing: false,
       inReveal: false,
       soundEnabled: true,
-      volume: 0.75
+      volume: 0.75,
+      topSubtitle: 'Seoul Yanghwa Elementary School',
+      eventDate: '2026. 12. 29.(화)',
+      eventName: '서울양화초 이옥화 선생님 교실 탐방'
     };
+
+    const STORAGE_KEY_EVENT_TEXT = 'lucky_draw_event_text_v1';
 
     // DOM References
     const elRemaining = document.getElementById('remaining-count');
@@ -762,9 +804,67 @@
     const inputMin = document.getElementById('input-min');
     const inputMax = document.getElementById('input-max');
     const inputDrawCount = document.getElementById('input-draw-count');
+    const inputTopSubtitle = document.getElementById('input-top-subtitle');
+    const inputEventDate = document.getElementById('input-event-date');
+    const inputEventName = document.getElementById('input-event-name');
+    const displayTopSubtitle = document.getElementById('display-top-subtitle');
+    const displayEventDate = document.getElementById('display-event-date');
+    const displayEventSeparator = document.getElementById('display-event-separator');
+    const displayEventName = document.getElementById('display-event-name');
     const toggleExclude = document.getElementById('toggle-exclude');
     const btnDraw = document.getElementById('btn-draw');
     const btnDrawAgain = document.getElementById('btn-draw-again');
+
+    // =========================================================================
+    // 1-1. Event Text Persistence & Live Sync
+    // =========================================================================
+    function applyEventTextUI() {
+      const topText = state.topSubtitle.trim();
+      const dateText = state.eventDate.trim();
+      const nameText = state.eventName.trim();
+
+      displayTopSubtitle.textContent = topText;
+      displayTopSubtitle.style.display = topText ? '' : 'none';
+
+      displayEventDate.textContent = dateText;
+      displayEventName.textContent = nameText;
+      displayEventSeparator.style.display = dateText && nameText ? '' : 'none';
+
+      document.title = nameText ? `LUCKY DRAW Party | ${nameText}` : 'LUCKY DRAW Party';
+    }
+
+    function saveEventText() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY_EVENT_TEXT,
+          JSON.stringify({
+            topSubtitle: state.topSubtitle,
+            eventDate: state.eventDate,
+            eventName: state.eventName
+          })
+        );
+      } catch (e) {
+        // Ignore storage errors (e.g., private browsing quota)
+      }
+    }
+
+    function loadEventText() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_EVENT_TEXT);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (typeof parsed.topSubtitle === 'string') state.topSubtitle = parsed.topSubtitle;
+          if (typeof parsed.eventDate === 'string') state.eventDate = parsed.eventDate;
+          if (typeof parsed.eventName === 'string') state.eventName = parsed.eventName;
+        }
+      } catch (e) {
+        // Fallback to defaults if parsing fails
+      }
+      inputTopSubtitle.value = state.topSubtitle;
+      inputEventDate.value = state.eventDate;
+      inputEventName.value = state.eventName;
+      applyEventTextUI();
+    }
 
     // =========================================================================
     // 2. Web Audio API Synthesizer (100% Offline, Award-Show Quality Audio)
@@ -1367,6 +1467,25 @@
       updateStatusUI();
     });
 
+    // Live update & save for event texts
+    inputTopSubtitle.addEventListener('input', () => {
+      state.topSubtitle = inputTopSubtitle.value;
+      applyEventTextUI();
+      saveEventText();
+    });
+
+    inputEventDate.addEventListener('input', () => {
+      state.eventDate = inputEventDate.value;
+      applyEventTextUI();
+      saveEventText();
+    });
+
+    inputEventName.addEventListener('input', () => {
+      state.eventName = inputEventName.value;
+      applyEventTextUI();
+      saveEventText();
+    });
+
     toggleExclude.addEventListener('change', () => {
       sound.playClick();
       state.excludeDuplicates = toggleExclude.checked;
@@ -1492,6 +1611,7 @@
 
     // Initialize on load
     window.addEventListener('load', () => {
+      loadEventText();
       resizeCanvas();
       updateStatusUI();
     });
